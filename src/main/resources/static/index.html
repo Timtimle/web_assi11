@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hỗ trợ khách hàng</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/common.js" defer></script>
+    <script src="/js/customer.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="site-width topbar">
+            <a class="brand" href="/" aria-label="Trang hỗ trợ">
+                <span class="brand-symbol">H</span>
+                <span class="brand-name">Hỗ trợ trực tuyến</span>
+            </a>
+            <a class="text-link" href="/support">Trang nhân viên <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+    <main class="site-width customer-layout">
+        <section class="intro-copy">
+            <p class="eyebrow">CHĂM SÓC KHÁCH HÀNG</p>
+            <h1>Xin chào, chúng tôi có thể giúp gì cho bạn?</h1>
+            <p>Gửi câu hỏi và trò chuyện trực tiếp cùng nhân viên hỗ trợ. Các tin nhắn sẽ được lưu lại để bạn tiếp tục sau.</p>
+            <div class="feature-row"><span class="signal"></span> Nhắn tin thời gian thực qua WebSocket</div>
+            <div class="meta-note">Nguyễn Gia Bảo · 24110008</div>
+        </section>
+        <section class="customer-card">
+            <div class="chat-heading">
+                <div class="agent-avatar">HT</div>
+                <div class="chat-heading-copy">
+                    <h2>Trung tâm hỗ trợ</h2>
+                    <p id="connection-label">Sẵn sàng kết nối</p>
+                </div>
+                <span id="conversation-badge" class="badge" hidden>Đang mở</span>
+            </div>
+            <div id="intro-panel" class="start-panel">
+                <p class="step-label">BẮT ĐẦU CUỘC TRÒ CHUYỆN</p>
+                <h3>Cho chúng tôi biết tên của bạn</h3>
+                <p>Tên này sẽ hiển thị trong khung chat của nhân viên.</p>
+                <form id="start-form" class="start-form">
+                    <label for="customer-name">Tên của bạn</label>
+                    <input id="customer-name" name="name" maxlength="60" minlength="1" required
+                           placeholder="Ví dụ: Gia Bảo" autocomplete="name">
+                    <button class="btn btn-primary" type="submit">Bắt đầu trò chuyện</button>
+                </form>
+            </div>
+            <div id="chat-panel" class="chat-panel" hidden>
+                <div class="chat-notice">Tin nhắn được gửi trực tiếp. Nhân viên sẽ trả lời tại đây.</div>
+                <div id="customer-messages" class="messages" aria-live="polite">
+                    <div class="empty-chat">Bạn chưa có tin nhắn nào.</div>
+                </div>
+                <form id="customer-form" class="composer">
+                    <label class="sr-only" for="customer-input">Nội dung tin nhắn</label>
+                    <textarea id="customer-input" placeholder="Nhập tin nhắn..." rows="2" maxlength="1000" required></textarea>
+                    <button id="customer-send" class="btn btn-primary" type="submit" disabled>Gửi tin</button>
+                </form>
+                <p class="hint">Enter để gửi · Shift + Enter để xuống dòng</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

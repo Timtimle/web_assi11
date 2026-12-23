@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nhân viên hỗ trợ</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/common.js" defer></script>
+    <script src="/js/support.js" defer></script>
+</head>
+<body class="agent-page">
+    <header class="site-header">
+        <div class="site-width topbar">
+            <a class="brand" href="/support">
+                <span class="brand-symbol">H</span>
+                <span class="brand-name">Bàn hỗ trợ</span>
+            </a>
+            <div class="header-right">
+                <span id="agent-connection" class="connection"><span class="signal"></span> Đang kết nối...</span>
+                <a class="text-link" href="/">Giao diện khách hàng ↗</a>
+            </div>
+        </div>
+    </header>
+    <main class="site-width agent-main">
+        <div class="page-title">
+            <div>
+                <p class="eyebrow">HỖ TRỢ KHÁCH HÀNG</p>
+                <h1>Hộp thư trò chuyện</h1>
+            </div>
+            <p class="page-subtitle">Nhận và trả lời tin nhắn từ khách hàng theo thời gian thực.</p>
+        </div>
+        <div class="workspace">
+            <aside class="inbox-panel">
+                <div class="inbox-head">
+                    <h2>Cuộc trò chuyện</h2>
+                    <span id="conversation-count" class="count">0</span>
+                </div>
+                <div class="filter-row">
+                    <label for="search-conversations" class="sr-only">Tìm khách hàng</label>
+                    <input id="search-conversations" type="search" placeholder="Tìm khách hàng...">
+                </div>
+                <div id="conversation-list" class="conversation-list" aria-label="Danh sách cuộc trò chuyện">
+                    <div class="inbox-empty">Chưa có cuộc trò chuyện.</div>
+                </div>
+            </aside>
+            <section class="agent-chat-panel">
+                <div class="chat-heading">
+                    <div class="agent-avatar" id="active-avatar">KH</div>
+                    <div class="chat-heading-copy">
+                        <h2 id="active-name">Chọn một cuộc trò chuyện</h2>
+                        <p id="active-subtitle">Tin nhắn sẽ hiển thị ở đây</p>
+                    </div>
+                    <button id="toggle-status" class="btn btn-outline btn-small" type="button" hidden>Đóng cuộc trò chuyện</button>
+                </div>
+                <div id="agent-messages" class="messages agent-messages" aria-live="polite">
+                    <div class="empty-chat">Chọn khách hàng bên trái để xem tin nhắn.</div>
+                </div>
+                <form id="agent-form" class="composer">
+                    <label class="sr-only" for="agent-input">Nội dung trả lời</label>
+                    <textarea id="agent-input" placeholder="Chọn cuộc trò chuyện để trả lời..." rows="2" maxlength="1000" disabled required></textarea>
+                    <button id="agent-send" class="btn btn-primary" type="submit" disabled>Gửi trả lời</button>
+                </form>
+                <p class="hint">Enter để gửi · Shift + Enter để xuống dòng</p>
+            </section>
+        </div>
+        <p class="meta-note bottom-meta">Nguyễn Gia Bảo · 24110008</p>
+    </main>
+</body>
+</html>
